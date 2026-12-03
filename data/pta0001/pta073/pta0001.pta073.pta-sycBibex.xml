@@ -66,11 +66,10 @@
          </sourceDesc>
       </fileDesc>
       <encodingDesc>
-         <refsDecl n="CTS">
-            <cRefPattern n="section"
-                         matchPattern="(.+)"
-                         replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div[@type='edition']/tei:div[@n='$1'])"/>
-         </refsDecl><refsDecl xml:id="biblical">
+      <refsDecl n="default" default="true">
+      <citeStructure match="/TEI/text/body/div[@type='edition']/div" use="@n" unit="section" />
+      </refsDecl>
+<refsDecl xml:id="biblical">
             <cRefPattern matchPattern="(.+):(.+):([0-9]+):([0-9]+)[\-\.]*[0-9]*"
                          replacementPattern="https://www.bibelwissenschaft.de/bibelstelle/$2$3,$4/$1">
                <p>Noted are references to a biblical book, chapter, verse, sc. LXX:Gn:1:1; also possible: LXX:Gn:1:1-3 for a sequence of verses or LXX:Gn:1:1.3 for two verses not following each other.</p>

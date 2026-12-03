@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader status="new">
+    <fileDesc>
+      <titleStmt>
+        <title>Quirks</title>
+        <sponsor>Perseus Project, Tufts University</sponsor>
+        <principal>Gregory Crane</principal>
+      </titleStmt>
+      <publicationStmt>
+        <pubPlace>Medford, MA</pubPlace>
+        <authority>Perseus Project</authority>
+        <date type="release" when="2026-01-31">Perseus 5.0</date>
+      </publicationStmt>
+      <notesStmt><note>Keyboarded.</note></notesStmt>
+      <sourceDesc><biblStruct><monogr><title>T</title></monogr></biblStruct><p>Second-hand.</p></sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl><correction status="high"><p>Corrected.</p></correction></editorialDecl>
+      <refsDecl n="default" default="true">
+        <citeStructure match="/TEI/text/body/div/div" use="@n" unit="chapter"/>
+      </refsDecl>
+    </encodingDesc>
+    <profileDesc><langUsage><language id="lat">Latin</language></langUsage></profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="edition">
+        <div type="textpart" subtype="chapter" n="1">
+          <p>Dixit <q rend="double">ita</q>, <foreign lang="greek">pnhi/on</foreign>, <choice><sic>a</sic><corr>b</corr></choice>
+            <gap reason="ellipsis"/> <persName><forename full="yes">Marcus</forename></persName> <date when="596">596</date>.</p>
+        </div>
+        <div type="textpart" subtype="chapter" n="2">
+          <cit><quote>x</quote><bibl>y</bibl></cit>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>

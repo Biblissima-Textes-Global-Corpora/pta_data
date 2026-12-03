@@ -1,0 +1,8 @@
+{
+  "namespace": "pta",
+  "catalog": "pta.xml",
+  "catalog_title": "Patristic Text Archive (Dapytains edition)",
+  "upstream": "https://github.com/PatristicTextArchive/pta_data",
+  "catalog_data": "",
+  "collective": {}
+}

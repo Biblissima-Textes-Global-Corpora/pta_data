@@ -80,23 +80,13 @@
          </sourceDesc>
       </fileDesc>
       <encodingDesc>
-         <refsDecl n="CTS">
-            <cRefPattern n="section"
-                         matchPattern="(\w+).(\w+).(\w+)"
-                         replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div[@type='edition']/tei:div[@n='$1']/tei:div[@n='$2']/tei:div[@n='$3'])">
-               <p>This pointer pattern extracts book, chapter and section.</p>
-            </cRefPattern>
-            <cRefPattern n="chapter"
-                         matchPattern="(\w+).(\w+)"
-                         replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div[@type='edition']/tei:div[@n='$1']/tei:div[@n='$2'])">
-               <p>This pointer pattern extracts book and chapter.</p>
-            </cRefPattern>
-            <cRefPattern matchPattern="(\w+)"
-                         n="book"
-                         replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div[@type='edition']/tei:div[@n='$1'])">
-               <p>This pointer pattern extracts book.</p>
-            </cRefPattern>
-         </refsDecl>
+      <refsDecl n="default" default="true">
+      <citeStructure match="/TEI/text/body/div[@type='edition']/div" use="@n" unit="book">
+        <citeStructure match="./div" use="@n" unit="chapter" delim=".">
+          <citeStructure match="./div" use="@n" unit="section" delim="." />
+        </citeStructure>
+      </citeStructure>
+      </refsDecl>
          <refsDecl xml:id="biblical">
             <cRefPattern matchPattern="(.+):(.+):([0-9]+):([0-9]+)[\-\.]*[0-9]*"
                          replacementPattern="https://www.bibelwissenschaft.de/bibelstelle/$2$3,$4/$1">
