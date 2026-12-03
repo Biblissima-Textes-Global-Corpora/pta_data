@@ -12,3 +12,11 @@ LICENSE: The individual files are licensed by different Creative Commons License
 
 
 This repository is work in progress. Please file issues with the texts [here](https://github.com/PatristicTextArchive/pta_data/issues).
+
+## Dapytains / DTS layout
+
+- `pta.xml` is the root collection (authors → works → editions/witnesses) used by [Dapytains](https://github.com/distributed-text-services/MyDapytains) and the CLLG HookTest. It is generated: `python scripts/build_collections.py`.
+- Citation schemes are declared with `citeStructure` in each file (`refsDecl n="default"`), derived from the former `cRefPattern`: `python scripts/refs_to_citestructure.py data`.
+- Authors are identified by their [Biblissima](https://data.biblissima.fr) authority id (via Wikidata P11493) in `authors.tsv`; fall-back `urn:cts:pta:pta####`.
+- Modern-language translations (`deu`, `eng`, …, `*Bibex`) and the English commentary `pta0200.pta001.pta-com1` are not part of the catalog.
+- A weekly workflow merges `PatristicTextArchive/pta_data`, regenerates all of the above and opens a PR (`.github/workflows/sync-upstream.yml`).

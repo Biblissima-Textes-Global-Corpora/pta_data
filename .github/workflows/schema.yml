@@ -1,0 +1,23 @@
+name: CLLG schema
+
+on:
+  push:
+    branches:
+      - public
+  pull_request:
+
+jobs:
+  fixup:
+    name: Fix-up XSL makes every edition valid against schema/cllg-tei.rng
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install saxonche lxml pytest dapytains==1.0.0rc5
+      # xsl/cllg-tei-fixup.xsl is applied to temporary copies: validity (RelaxNG + CLLG Schematron rules),
+      # text unchanged, citations unchanged (Dapytains), idempotence.
+      - name: Test
+        run: pytest tests/ -q
