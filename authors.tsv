@@ -1,0 +1,24 @@
+dirs	groupname	kind	pseudo_of	qid	biblissima	viaf	lccn	fr_name	la_name	merge_key	merged_id	method	review	perseus_urn	works
+pta0001	Severian of Gabala	author		Q722953	Q15243	224699772	nr99019655	Sévérien de Gabala	Severianus Gabalensis	biblissima:Q15243	pta0001	cts+wikidata			
+pta0002	pta0002	author		Q43706	Q8350	305214868	n80001460	Jean Chrysostome	Ioannes Chrysostomus	biblissima:Q8350	pta0002	cts+wikidata			
+pta0003	Eusebius of Caesarea	author		Q142999	Q4484	4929593	n79150225	Eusèbe de Césarée	Eusebius Caesariensis	biblissima:Q4484	pta0003	cts+wikidata			
+pta0004	Theodoret of Cyrrhus	author		Q317029	Q15745	77111352	n81119785	Théodoret de Cyr	Theodoretus	biblissima:Q15745	pta0004	cts+wikidata			
+pta0005	Cyrill of Alexandria	author		Q44079	Q3491	51687951	n82148014	Cyrille d'Alexandrie	Cyrillus Alexandrinus	biblissima:Q3491	pta0005	cts+wikidata			
+pta0006	Hesychius of Jerusalem	author		Q1616094	Q6942	262453640	n83198243	Hésychios de Jérusalem	Hesychius Hierosolymitanus	biblissima:Q6942	pta0006	cts+wikidata			
+pta0007	Origen	author		Q170472	Q7093	95155322	n79004180	Origène	Origenes	biblissima:Q7093	pta0007	cts+wikidata			
+pta0012	Sozomen	author		Q354350	Q6917	305409681	n84076239	Sozomène	Sozomenus	biblissima:Q6917	pta0012	cts+wikidata			
+pta0013	Amphilochius of Iconium	author		Q474872	Q941	163862769	no94034791	Amphiloque d'Iconium	Amphilochius Iconiensis	biblissima:Q941	pta0013	cts+wikidata			
+pta0022	Athanasius of Alexandria	author		Q44024	Q1872	105155222	n79145591	Athanase d'Alexandrie	Athanasius Alexandrinus	biblissima:Q1872	pta0022	cts+wikidata			
+pta0023	Marcellus of Ancyra	author		Q519513	Q11160	37711435	no92027771	Marcel d'Ancyre	Marcellus Ancyranus	biblissima:Q11160	pta0023	cts+wikidata			
+pta0029	Ps.-Athanasius of Alexandria	pseudo	pta0022					Ps.-Athanase d'Alexandrie		pta:pta0029	pseudo-pta0029	none			
+pta0030	Eusebius (“Alexandrinus”)	author						Eusèbe (« d'Alexandrie »)		pta:pta0030	pta0030	none			
+pta0036	Anonymus of Cyzicus	author		Q1499216	Q5279	89139709	no2002054614	Anonyme de Cyzique	Gelasius Cyzicenus	biblissima:Q5279	pta0036	cts+wikidata			
+pta0037	Hippolytus of Rome	author		Q207113	Q7049	88873163	n50066851	Hippolyte de Rome	Hippolytus	biblissima:Q7049	pta0037	cts+wikidata			
+pta0038	Hermas	author		Q3134197				Hermas		wikidata:Q3134197	pta0038	cts+wikidata			
+pta0039	Anonymus (Pseudo-John Chrysostom)	pseudo	pta0002					Anonyme (Pseudo-Jean Chrysostome)		pta:pta0039	pseudo-pta0039	none			
+pta0040	Anonymus (Pseudo-John Chrysostom / Pseudo-Basil of Caesarea)	pseudo	pta0002					Anonyme (Pseudo-Jean Chrysostome / Pseudo-Basile de Césarée)		pta:pta0040	pseudo-pta0040	none			
+pta0041	Anonymus (Author of Vita Cononis)	author						Anonyme (Auteur de la Vie de Conon)		pta:pta0041	pta0041	none			
+pta0099	Catenae	collective		Q638762				Catenae	Catenae	wikidata:Q638762	pta0099	cts+wikidata			
+pta0100	Dokumente zur Geschichte des arianischen Streites (Athanasius Werke III)	collective						Dokumente zur Geschichte des arianischen Streites (Athanasius Werke III)		pta:pta0100	pta0100	none			
+pta0200	John of Ephesus	author		Q718607		10643439	n88032118	Jean d'Éphèse	Ioannes Ephesius	wikidata:Q718607	pta0200	cts+wikidata			
+pta9999	Bible	collective		Q1845		174429434	sh85013576	Bible	Biblia	wikidata:Q1845	pta9999	cts+wikidata			
