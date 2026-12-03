@@ -3,7 +3,8 @@
   cllg-tei-fixup.xsl - makes a Perseus latinLit edition valid against schema/cllg-tei.rng (CLLG TEI subset).
 
   XSLT 2.0 (Saxon-HE). Idempotent. Never changes the text nor the citation paths (@n / div nesting used by citeStructure);
-  information in elements the schema forbids is moved, not dropped.
+  information in elements the schema forbids is moved, not dropped, except the critical apparatus: only the main reading
+  (app/lem, plus the notes of the app) is kept.
 
     saxon -xsl:xsl/cllg-tei-fixup.xsl -s:edition.xml -o:fixed.xml
 -->
@@ -154,7 +155,7 @@
   </xsl:template>
   <!-- everything else the schema lacks becomes a typed seg -->
   <xsl:template match="tei:reg | tei:orig | tei:sic | tei:corr | tei:choice | tei:add | tei:expan | tei:ex | tei:w
-                       | tei:rs | tei:mentioned | tei:witDetail | tei:rdgGrp | tei:damage | tei:lacunaStart | tei:lacunaEnd | tei:gb | tei:subst | tei:app | tei:lem | tei:rdg | tei:cit | tei:gloss | tei:lemma | tei:term | tei:desc | tei:punctuation">
+                       | tei:rs | tei:mentioned | tei:damage | tei:lacunaStart | tei:lacunaEnd | tei:gb | tei:subst | tei:cit | tei:gloss | tei:lemma | tei:term | tei:desc | tei:punctuation">
     <seg type="{local-name()}"><xsl:call-template name="keep-attrs"/><xsl:apply-templates select="node()"/></seg>
   </xsl:template>
 
@@ -166,7 +167,7 @@
   <xsl:template match="tei:sourceDesc//tei:biblStruct | tei:sourceDesc//tei:listWit | tei:sourceDesc//tei:listPerson | tei:sourceDesc//tei:bibl[tei:editor or tei:author]">
     <bibl type="{local-name()}"><xsl:copy-of select="@xml:id"/><xsl:value-of select="normalize-space(string-join(.//text()[normalize-space()], ' '))"/></bibl>
   </xsl:template>
-  <xsl:template match="tei:title/tei:orgName | tei:title/tei:persName | tei:title/tei:placeName"><seg type="{local-name()}"><xsl:apply-templates select="node()"/></seg></xsl:template>
+  <xsl:template match="tei:title//tei:orgName | tei:title//tei:persName | tei:title//tei:placeName"><seg type="{local-name()}"><xsl:apply-templates select="node()"/></seg></xsl:template>
 
   <!-- pb inside a head/title is not allowed: hoisted in front of the title -->
   <xsl:template match="tei:head/tei:title[.//tei:pb]">
@@ -175,23 +176,24 @@
   </xsl:template>
   <xsl:template match="tei:head/tei:title//tei:pb"/>
   <!-- apparatus witness boundaries -> anchors; stamp -> seg; variantEncoding is header noise -->
-  <xsl:template match="tei:witStart | tei:witEnd | tei:handShift | tei:anchor"><seg type="{local-name()}"><xsl:call-template name="keep-attrs"/><xsl:if test="@new"><xsl:attribute name="subtype" select="translate(@new, '#', '')"/></xsl:if></seg></xsl:template>
+  <xsl:template match="tei:handShift | tei:anchor"><seg type="{local-name()}"><xsl:call-template name="keep-attrs"/><xsl:if test="@new"><xsl:attribute name="subtype" select="translate(@new, '#', '')"/></xsl:if></seg></xsl:template>
   <xsl:template match="tei:pc"><seg type="pc"><xsl:call-template name="keep-attrs"/><xsl:apply-templates select="node()"/></seg></xsl:template>
   <xsl:template match="tei:stamp"><seg type="stamp"><xsl:apply-templates select="@xml:lang | node()"/></seg></xsl:template>
   <xsl:template match="tei:variantEncoding"/>
 
   <!-- an apparatus element straight under a div needs a paragraph around it -->
-  <xsl:template match="tei:div/tei:app | tei:div/tei:witDetail | tei:div/tei:rdgGrp | tei:div/tei:lacunaStart | tei:div/tei:lacunaEnd | tei:div/tei:gb">
+  <xsl:template match="tei:div/tei:lacunaStart | tei:div/tei:lacunaEnd | tei:div/tei:gb">
     <p><seg type="{local-name()}"><xsl:call-template name="keep-attrs"/><xsl:apply-templates select="node()"/></seg></p>
   </xsl:template>
 
   <xsl:template match="tei:lb/@break[. = 'νο']"><xsl:attribute name="break" select="'no'"/></xsl:template>
-  <xsl:template match="tei:lem/tei:p | tei:rdg/tei:p"><xsl:apply-templates select="node()"/></xsl:template>
-
-  <!-- quote in quote is not allowed -->
-  <xsl:template match="(tei:q | tei:said | tei:quote)/(tei:q | tei:said | tei:quote)">
-    <seg type="quote"><xsl:call-template name="keep-attrs"/><xsl:apply-templates select="node()"/></seg>
-  </xsl:template>
+  <!-- ===== critical apparatus: only the main reading is kept. app -> the content of its lem (and its notes); rdg, rdgGrp, witDetail
+       and the witness boundaries are dropped (variant readings are not part of the CLLG text) ===== -->
+  <xsl:template match="tei:app"><xsl:apply-templates select="tei:lem | tei:note"/></xsl:template>
+  <xsl:template match="tei:lem"><xsl:apply-templates select="node()"/></xsl:template>
+  <xsl:template match="tei:rdg | tei:rdgGrp | tei:witDetail | tei:witStart | tei:witEnd"/>
+  <xsl:template match="tei:lem/tei:p"><xsl:apply-templates select="node()"/></xsl:template>
+  <xsl:template match="tei:div/tei:app[tei:lem or tei:note]"><p><xsl:apply-templates select="tei:lem | tei:note"/></p></xsl:template>
 
   <xsl:template match="tei:ptr"><seg type="ptr"><xsl:call-template name="keep-attrs"/><xsl:if test="@target"><xsl:attribute name="corresp" select="@target"/></xsl:if></seg></xsl:template>
 
