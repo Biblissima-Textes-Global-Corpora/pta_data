@@ -36,14 +36,11 @@
          </sourceDesc>
       </fileDesc>
       <encodingDesc>
-         <refsDecl n="CTS">
-            <cRefPattern n="section"
-                         matchPattern="(\w+).(\w+)"
-                         replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1']/tei:div[@n='$2'])"/>
-            <cRefPattern n="subdok"
-                         matchPattern="(\w+)"
-                         replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div[@n='$1'])"/>
-         </refsDecl>
+      <refsDecl n="default" default="true">
+      <citeStructure match="/TEI/text/body/div/div" use="@n" unit="subdok">
+        <citeStructure match="./div" use="@n" unit="section" delim="." />
+      </citeStructure>
+      </refsDecl>
          <editorialDecl>
             <interpretation>
                <p>
