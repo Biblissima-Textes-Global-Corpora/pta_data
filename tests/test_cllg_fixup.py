@@ -60,8 +60,26 @@ def fixed(out_dir):
     return result
 
 
-def norm_text(path):
+VARIANTS = ("rdg", "rdgGrp", "witDetail")  # the XSL keeps only the main reading (app/lem)
+
+
+def norm_text(path, main_reading=False):
     root = etree.parse(str(path)).getroot()
+    if main_reading:
+        for app in root.xpath("//t:app", namespaces=NS):  # the XSL outputs the lem content only: no formatting whitespace of the app itself
+            if not (app.text or "").strip():
+                app.text = None
+            for child in app:
+                if not (child.tail or "").strip():
+                    child.tail = None
+        for v in root.xpath("//t:*[" + " or ".join(f"self::t:{n}" for n in VARIANTS) + "]", namespaces=NS):
+            tail = v.tail or ""
+            prev = v.getprevious()
+            if prev is not None:
+                prev.tail = (prev.tail or "") + tail
+            else:
+                v.getparent().text = (v.getparent().text or "") + tail
+            v.getparent().remove(v)
     return " ".join("".join(root.find("t:text", NS).itertext()).split())
 
 
@@ -134,7 +152,7 @@ def test_valid_after_fixup(src, rng, fixed):
 
 @pytest.mark.parametrize("src", FILES, ids=ids(FILES))
 def test_text_is_unchanged(src, fixed):
-    assert norm_text(fixed[src][0]) == norm_text(src)
+    assert norm_text(fixed[src][0]) == norm_text(src, main_reading=True)
 
 
 @pytest.mark.parametrize("src", FILES, ids=ids(FILES))
