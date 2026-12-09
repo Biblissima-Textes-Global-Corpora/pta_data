@@ -11603,6 +11603,11 @@
             <cRefPattern n="section"
                          matchPattern="(.+)"
                          replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div[@type='commentary']/tei:div[@n='$1'])"/>
+         <citeStructure unit="section" match="/TEI/text/body/div[@type='commentary']/div" use="@n">
+            <citeStructure unit="subsection" match="div" use="@n" delim=":">
+               <citeStructure unit="commentary" match="div" use="@n" delim=":"/>
+            </citeStructure>
+         </citeStructure>
          </refsDecl>
          <refsDecl xml:id="biblical">
             <cRefPattern matchPattern="(.+):(.+):([0-9]+):([0-9]+)[\-\.]*[0-9]*"
