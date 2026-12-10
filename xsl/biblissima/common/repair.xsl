@@ -60,7 +60,8 @@
   <xsl:mode name="hoist" on-no-match="shallow-copy"/>
 
   <!-- an inline element that holds a block (ab in hi...) is unwrapped -->
-  <xsl:template match="tei:*[not(local-name() = ($block-names, 'body', 'text', 'TEI', 'note', 'quote'))][tei:*[local-name() = $block-names]]" mode="repair" priority="4">
+  <xsl:variable name="header-names" select="tokenize('teiHeader fileDesc titleStmt publicationStmt availability sourceDesc encodingDesc editorialDecl projectDesc profileDesc revisionDesc change')"/>
+  <xsl:template match="tei:*[not(local-name() = ($block-names, $header-names, 'body', 'text', 'TEI', 'note', 'quote'))][tei:*[local-name() = $block-names]]" mode="repair" priority="4">
     <xsl:apply-templates select="node()" mode="repair"/>
   </xsl:template>
   <xsl:template match="tei:quote[tei:*[local-name() = $block-names][not(bib:may('quote', local-name()))]]" mode="repair" priority="4">

@@ -80,6 +80,18 @@
     <xsl:sequence select="lton:txt(($name, $dates, string-join($notes[. != ''], ' ')))"/>
   </xsl:function>
 
+  <!-- the note placed beside a mention: the name is already in the text next to it, so it is only repeated when the entry has nothing else to say -->
+  <xsl:function name="lton:mention-note" as="xs:string">
+    <xsl:param name="entry" as="element()"/>
+    <xsl:variable name="notes" select="for $x in $entry/tei:note return lton:txt($x)"/>
+    <xsl:variable name="b" select="lton:date($entry/tei:birth[1])"/>
+    <xsl:variable name="d" select="lton:date($entry/tei:death[1])"/>
+    <xsl:variable name="f" select="lton:date($entry/tei:floruit[1])"/>
+    <xsl:variable name="dates" select="if ($b or $d) then concat('(', if ($b) then $b else '?', ' – ', if ($d) then $d else '?', ')')
+                                       else if ($f) then concat('(fl. ', $f, ')') else ''"/>
+    <xsl:sequence select="if (exists($notes[. != ''])) then lton:txt(($dates, string-join($notes[. != ''], ' '))) else lton:note-text($entry)"/>
+  </xsl:function>
+
   <!-- 1. any element holding (as nearest block child) a first mention: copy it as usual, then add the notes -->
   <xsl:template match="tei:body//*[parent::*[local-name() = $note-hosts]]
                        [descendant-or-self::*[lton:is-first(.)][lton:anchor(.) is current()]]" priority="20">
@@ -87,7 +99,7 @@
     <xsl:for-each select="descendant-or-self::*[lton:is-first(.)][lton:anchor(.) is current()]">
       <xsl:variable name="entry" select="key('entry', substring(@ref, 2))[1]"/>
       <note type="{if (self::tei:placeName) then 'place' else if (self::tei:orgName) then 'org' else 'person'}" target="#{lton:id(.)}">
-        <xsl:value-of select="lton:note-text($entry)"/>
+        <xsl:value-of select="lton:mention-note($entry)"/>
       </note>
     </xsl:for-each>
   </xsl:template>
